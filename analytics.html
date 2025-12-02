@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Tick Tock</title>
+    <meta name="description" content="Data visualization and analytics for screen time tracking">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="h-full bg-gray-50 dark:bg-gray-900">
+    <div id="app" class="flex h-full">
+        <!-- Sidebar -->
+        <nav id="sidebar"
+            class="bg-white dark:bg-gray-800 shadow-lg w-64 min-h-screen transition-all duration-300 ease-in-out">
+            <div class="p-6">
+                <div class="flex items-center mb-8">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-900 dark:text-white">Tick Tock</h1>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="index.html"
+                        class="nav-link flex items-center px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="analytics.html"
+                        class="nav-link flex items-center px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 active">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m1 21 10.08-3.72L21 21"></path>
+                        </svg>
+                        Analytics
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="absolute bottom-4 left-4 right-4">
+                <button id="theme-toggle"
+                    class="flex items-center w-full px-4 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <svg id="theme-icon-sun" class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m8.485-.707L17 7.414M7.414 17L6.707 16.293M12 8a4 4 0 110 8 4 4 0 010-8z">
+                        </path>
+                    </svg>
+                    <svg id="theme-icon-moon" class="w-5 h-5 mr-3 hidden" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                    <span id="theme-text">Light Mode</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Header -->
+        <div class="lg:hidden bg-white dark:bg-gray-800 px-4 py-2 flex items-center justify-between shadow-sm">
+            <button id="mobile-menu-btn"
+                class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+            <h1 class="text-lg font-semibold text-gray-900 dark:text-white">Analytics</h1>
+            <div class="w-6"></div> <!-- Spacer -->
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-6">
+            <!-- Loading Spinner (initially hidden) -->
+            <div id="loading"
+                class="hidden fixed inset-0 bg-white dark:bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+                <div class="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+            </div>
+
+            <!-- Analytics Content -->
+            <div class="max-w-7xl mx-auto">
+                <!-- Header -->
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Screen Time Analytics</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Comprehensive insights into your screen time habits</p>
+                </div>
+
+                <!-- Date Range Filter -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Date Range</h3>
+                    <div class="flex flex-wrap gap-4 items-end">
+                        <div>
+                            <label for="start-date"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start
+                                Date</label>
+                            <input type="date" id="start-date"
+                                class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label for="end-date"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Date</label>
+                            <input type="date" id="end-date"
+                                class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                        </div>
+                        <button id="apply-filters"
+                            class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                            Apply Filters
+                        </button>
+                        <button id="reset-filters"
+                            class="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Time</p>
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" id="analytics-total-time">0h
+                                    0m</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                                <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3a2 2 0 012-2h2a2 2 0 012 2v4m4 4h-8m0 0V3h8m0 4V1a1 1 0 011-1h.086c.598 0 1.147.228 1.562.634l.96 1.023a.5.5 0 00.626-.5V9a1 1 0 01-1 1m-10 0v4">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Sessions</p>
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white"
+                                    id="analytics-total-sessions">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
+                                <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Avg. Session</p>
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" id="analytics-avg-session">
+                                    0m</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-orange-100 dark:bg-orange-900 rounded-lg">
+                                <svg class="w-6 h-6 text-orange-600 dark:text-orange-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 8l1-1V3a2 2 0 00-2-2H9a2 2 0 00-2 2v4l1 1v7a5 5 0 01-5 5v1a1 1 0 001 1h14a1 1 0 001-1v-1a5 5 0 01-5-5V8z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Top Category</p>
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white" id="analytics-top-category">
+                                    None</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Time Trend Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Screen Time Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Category Pie Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Time by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Apps Bar Chart -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Most Used Apps</h3>
+                        <div class="chart-container">
+                            <canvas id="apps-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Heatmap -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Weekly Patterns</h3>
+                        <div class="chart-container">
+                            <canvas id="weekly-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Export Data</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="export-csv"
+                            class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200">
+                            Export CSV
+                        </button>
+                        <button id="export-json"
+                            class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                            Export JSON
+                        </button>
+                        <button id="export-pdf"
+                            class="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-colors duration-200">
+                            Export PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+
+</html>
