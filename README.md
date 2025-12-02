@@ -217,4 +217,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Star this project** ⭐ if you found it helpful for tracking your screen time habits!
 
+## 📈 Recent Updates
+
+- [12/2/2025] Refactored analytics code for better performance
+- [12/2/2025] Added repository deployment to GitHub
+
 Made with ❤️ and lots of ☕
