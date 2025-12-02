@@ -414,3 +414,5 @@ document.addEventListener('DOMContentLoaded', () => {
     window.editSession = editSession;
     window.deleteSession = deleteSession;
 });
+
+// Initialized core screen time tracking functionality
