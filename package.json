@@ -8,7 +8,8 @@
         "serve": "python3 -m http.server 8000",
         "lint": "echo 'Linting not configured'",
         "build": "echo 'No build process required'",
-        "test": "echo 'No tests specified'"
+        "test": "echo 'No tests specified'",
+        "start": "npm run dev"
     },
     "keywords": [
         "screen-time",
