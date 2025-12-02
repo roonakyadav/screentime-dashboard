@@ -1,0 +1,32 @@
+{
+    "name": "tick-tock",
+    "version": "1.0.0",
+    "description": "A professional screen time dashboard application",
+    "main": "index.html",
+    "scripts": {
+        "dev": "python3 -m http.server 8000",
+        "serve": "python3 -m http.server 8000",
+        "lint": "echo 'Linting not configured'",
+        "build": "echo 'No build process required'"
+    },
+    "keywords": [
+        "screen-time",
+        "dashboard",
+        "vanilla-js",
+        "chart.js",
+        "tailwindcss"
+    ],
+    "author": "Ronak",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/ronak/screen-time-dashboard.git"
+    },
+    "bugs": {
+        "url": "https://github.com/ronak/screen-time-dashboard/issues"
+    },
+    "homepage": "https://ronak.github.io/screen-time-dashboard",
+    "engines": {
+        "node": ">=14.0.0"
+    }
+}
