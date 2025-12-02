@@ -499,3 +499,5 @@ class AnalyticsDashboard {
 document.addEventListener('DOMContentLoaded', () => {
     window.analytics = new AnalyticsDashboard();
 });
+
+// Analytics dashboard fully initialized
