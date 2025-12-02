@@ -88,3 +88,5 @@ class ThemeManager {
 document.addEventListener('DOMContentLoaded', () => {
     window.themeManager = new ThemeManager();
 });
+
+// Added theme persistence across sessions
